@@ -87,12 +87,8 @@ http://localhost:3000
 | ------ | -------------- | ---------------------------- |
 | POST   | `/shorten`     | Shorten a new URL            |
 | GET    | `/:code`       | Redirect to original URL     |
-
----
-
-### TODO
 | GET    | `/stats/:code` | Get click stats for the code |
-| GET    | `/urls`        | List all shortened URLs      |
+| GET    | `/all`         | List all shortened URLs      |
 
 ---
 
