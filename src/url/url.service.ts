@@ -21,7 +21,10 @@ export class UrlService {
       .substring(0, 6);
   }
 
-  async createShortUrl(originalUrl: string, strategy?: 'nanoid' | 'db'): Promise<string> {
+  async createShortUrl(
+    originalUrl: string,
+    strategy?: 'nanoid' | 'db',
+  ): Promise<string> {
     let shortCode: string;
 
     if (strategy === 'nanoid') {
@@ -38,6 +41,18 @@ export class UrlService {
     await this.repo.save(url);
 
     return shortCode;
+  }
+  async getAllUrls(): Promise<Url[]> {
+    return this.repo.find();
+  }
+  async getUrlStats(code: string): Promise<{ clicks: number } | null> {
+    const url = await this.repo.findOne({ where: { shortCode: code } });
+    if (!url) return null;
+    return { clicks: url.clicks };
+  }
+
+  async updateClicks(code: string): Promise<void> {
+    await this.repo.increment({ shortCode: code }, 'clicks', 1);
   }
 
   async findByCode(code: string): Promise<Url | null> {

@@ -2,8 +2,8 @@ import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn } from 'typeor
 
 @Entity()
 export class Url {
-  @PrimaryGeneratedColumn()
-  declare id: number;
+  @PrimaryGeneratedColumn('uuid')
+  declare id: string;
 
   @Column()
   declare originalUrl: string;
@@ -13,4 +13,7 @@ export class Url {
 
   @CreateDateColumn()
   declare createdAt: Date;
+
+  @Column({ default: 0 })
+  declare clicks: number;
 }
