@@ -104,30 +104,29 @@ Content-Type: application/json
 
 {
   "longUrl": "https://example.com/very/long/url"
+   "strategy": "db" or "nanoid"
 }
 ```
 
 Response:
 ```bash
 {
-  "shortUrl": "http://localhost:3000/abc123",
-  "code": "abc123",
-  "longUrl": "https://example.com/very/long/url",
-  "clicks": 0
+  "shortUrl": "http://localhost:3000/abc123"
 }
 ```
 
 ---
 
 ## 🗂️ Project Structure
-src/
-├─ main.ts                # App entry
-├─ app.module.ts          # Root module
-└─ url/
-   ├─ url.controller.ts   # API routes
-   ├─ url.service.ts      # URL logic
-   ├─ url.module.ts       # Module definition
-   └─ url.entity.ts       # DB schema / model
+
+| File / Folder            | Description                   |
+|---------------------------|-------------------------------|
+| `src/main.ts`             | Application entry point       |
+| `src/app.module.ts`       | Root module                   |
+| `src/url/url.controller.ts` | API routes for URL operations |
+| `src/url/url.service.ts`  | Business logic for URL handling |
+| `src/url/url.module.ts`   | Module definition for URL     |
+| `src/url/url.entity.ts`   | Database schema / model       |
 
 ---
 
@@ -162,7 +161,5 @@ MIT License © Harishchandra95
 
 ---
 
-If you want, I can also generate a **Swagger setup snippet** for your NestJS controllers or add **GitHub Action workflows** to this README. Want that?
-::contentReference[oaicite:1]{index=1}
 
 
