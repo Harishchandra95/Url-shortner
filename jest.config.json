@@ -1,0 +1,52 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "src",
+
+  "testRegex": ".*\\.spec\\.ts$",
+
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+
+  "testEnvironment": "node",
+
+  "moduleNameMapper": {
+    "^nanoid$": "<rootDir>/__mocks__/nanoid.ts"
+  },
+
+  "collectCoverage": true,
+  "collectCoverageFrom": [
+    "**/*.(t|j)s",
+    "!**/*.module.ts",
+    "!**/*.dto.ts",
+    "!**/*.entity.ts",
+    "!**/main.ts",
+    "!**/*.spec.ts",
+    "!**/config/**"
+  ],
+
+  "coverageDirectory": "../coverage",
+
+  "coverageReporters": [
+    "text",
+    "lcov",
+    "html",
+    "cobertura",
+    "json-summary"
+  ],
+
+  "coverageThreshold": {
+    "global": {
+      "branches": 70,
+      "functions": 80,
+      "lines": 80,
+      "statements": 80
+    }
+  },
+
+  "clearMocks": true,
+  "restoreMocks": true,
+  "resetMocks": true,
+
+  "verbose": true
+}
