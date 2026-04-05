@@ -7,12 +7,12 @@ export const getDatabaseConfig = (): TypeOrmModuleOptions => ({
   username: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD || 'password',
   database: process.env.DB_NAME || 'url_shortener',
-
+  entities: [__dirname + '/../**/*.entity.{ts,js}'],
   autoLoadEntities: true,
 
   synchronize: process.env.DB_SYNC === 'true',
 
-  logging: true,
+  logging: process.env.NODE_ENV === 'production' ? ['error'] : ['query', 'error'],
 
   ssl:
     process.env.NODE_ENV === 'production'

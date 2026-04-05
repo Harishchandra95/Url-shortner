@@ -4,31 +4,34 @@ import { AppService } from './app.service';
 
 describe('AppController', () => {
   let appController: AppController;
-  let mockAppService: any;
+  let appService: Partial<Record<keyof AppService, jest.Mock>>;
 
   beforeEach(async () => {
-    mockAppService = {
-      getHello: jest.fn().mockReturnValue('Hello World!'), // ✅ recreated each time
+    // Mock AppService
+    appService = {
+      getHello: jest.fn().mockReturnValue('Hello World!'),
     };
 
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AppController],
-      providers: [
-        {
-          provide: AppService,
-          useValue: mockAppService,
-        },
-      ],
+      providers: [{ provide: AppService, useValue: appService }],
     }).compile();
 
     appController = module.get<AppController>(AppController);
   });
 
-  it('should return "Hello World!"', () => {
-    const result = appController.getHello();
-
-    expect(result).toBe('Hello World!');
-    expect(mockAppService.getHello).toHaveBeenCalled();
+  // ✅ Constructor coverage
+  it('should be defined', () => {
+    expect(appController).toBeDefined();
+    // Also check that appService is injected
+    expect((appController as any).appService).toBe(appService);
   });
-  
+
+  describe('getHello', () => {
+    it('should return "Hello World!"', () => {
+      const result = appController.getHello();
+      expect(result).toBe('Hello World!');
+      expect(appService.getHello).toHaveBeenCalled();
+    });
+  });
 });
